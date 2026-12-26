@@ -1,3 +1,8 @@
+v1.1.0
+
+- Add nullable support via `Validate::isNullable($validator)` and `Chain::nullable()`
+- Add `isNullable` to validator descriptions
+
 v1.0.0
 
 - Changes for PHP 8.0 compatibility

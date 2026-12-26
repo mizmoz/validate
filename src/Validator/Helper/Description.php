@@ -11,6 +11,7 @@ use Mizmoz\Validate\Chain;
 use Mizmoz\Validate\Contract\Resolver;
 use Mizmoz\Validate\Contract\Validator;
 use Mizmoz\Validate\Validate;
+use Mizmoz\Validate\Validator\IsNullable;
 
 class Description
 {
@@ -22,13 +23,26 @@ class Description
     public static function getDescription($shapes, bool $useDescription = true) : array
     {
         $rules = [];
+        $isNullable = false;
 
         $shapes = (! is_array($shapes) ? [$shapes] : $shapes);
 
         foreach ($shapes as $shape) {
+            if ($useDescription && $shape instanceof IsNullable) {
+                $description = $shape->getDescription();
+                unset($description['isNullable']);
+                $rules = array_merge($rules, $description);
+                $isNullable = true;
+                continue;
+            }
+
             if ($validation = static::getValidationDescription($shape, $useDescription)) {
                 $rules[static::getName($shape)] = $validation;
             }
+        }
+
+        if ($isNullable) {
+            $rules['isNullable'] = true;
         }
 
         return $rules;

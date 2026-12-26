@@ -49,6 +49,13 @@ class Chain implements Validator, Validator\Description
     private $characterEncoding;
 
     /**
+     * Allow null values through the chain
+     *
+     * @var bool
+     */
+    private bool $nullable = false;
+
+    /**
      * Chain constructor.
      *
      * @param Validator $validator
@@ -82,6 +89,18 @@ class Chain implements Validator, Validator\Description
     public function setLabel(string $label): Chain
     {
         $this->label = $label;
+        return $this;
+    }
+
+    /**
+     * Allow null values to pass validation
+     *
+     * @param bool $nullable
+     * @return Chain
+     */
+    public function nullable(bool $nullable = true): Chain
+    {
+        $this->nullable = $nullable;
         return $this;
     }
 
@@ -181,6 +200,10 @@ class Chain implements Validator, Validator\Description
      */
     public function validate($value): ResultContract
     {
+        if ($this->nullable && $value === null) {
+            return new Result(true, $value, 'isNullable');
+        }
+
         $resultContainer = new ResultContainer;
 
         foreach ($this->chain as $item) {
@@ -271,7 +294,13 @@ class Chain implements Validator, Validator\Description
      */
     public function getDescription()
     {
-        return Description::getDescription($this->chain);
+        $description = Description::getDescription($this->chain);
+
+        if ($this->nullable) {
+            $description['isNullable'] = true;
+        }
+
+        return $description;
     }
 
     /**

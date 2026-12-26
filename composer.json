@@ -1,6 +1,6 @@
 {
     "name": "mizmoz/validate",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "description": "Validation inspired by React Prop Types",
     "homepage": "https://www.mizmoz.com/",
     "type": "library",

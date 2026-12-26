@@ -28,6 +28,7 @@ use Mizmoz\Validate\Validator\IsShape;
  * @method static Chain isFilter(array $tags = [])
  * @method static Chain isInteger(bool $strict = false)
  * @method static Chain isIterable()
+ * @method static Chain isNullable(Validator $validator)
  * @method static Chain isNumeric()
  * @method static Chain isObject()
  * @method static Chain isOneOf(array $allowed)

@@ -26,6 +26,7 @@ messages to the user and also a nice description of the endpoint. This will be t
   * [`IsEmailDisposable`](#isemaildisposable)
   * [`IsFilter`](#isfilter)
   * [`IsInteger`](#isinteger)
+  * [`IsNullable`](#isnullable)
   * [`IsNumeric`](#isnumeric)
   * [`IsObject`](#isobject)
   * [`IsOneOf`](#isoneof)
@@ -356,6 +357,38 @@ Check the value is an integer
 (new IsInteger())
     ->validate(1); // valid
 ```
+## IsNullable
+
+Allow a value to be explicitly `null` while still validating non-null values with the wrapped validator.
+
+```php
+Validate::isString()->nullable()->validate(null); // true
+Validate::isString()->nullable()->validate('cheese'); // true
+Validate::isString()->nullable()->validate(123); // false
+
+Validate::isNullable(Validate::isString())->validate(null); // true
+```
+
+`null` is different from a missing value (`ValueWasNotSet`). Adding `isRequired()` means the key must be present but its value can be `null`:
+
+```php
+$validate = Validate::isString()->nullable()->isRequired();
+
+$validate->validate(null); // true
+$validate->validate(''); // false
+$validate->validate(new ValueWasNotSet()); // false
+```
+
+This also works inside shapes, arrays and types:
+
+```php
+$validate = Validate::set([
+    'name' => Validate::isString()->nullable(),
+]);
+
+$validate->validate(['name' => null]); // true
+```
+
 ## IsNumeric
 
 Check the value is a number

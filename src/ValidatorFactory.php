@@ -56,6 +56,7 @@ class ValidatorFactory
         'isFilter' => self::VALIDATOR_NAMESPACE . 'IsFilter',
         'isInteger' => self::VALIDATOR_NAMESPACE . 'IsInteger',
         'isIterable' => self::VALIDATOR_NAMESPACE . 'IsIterable',
+        'isNullable' => self::VALIDATOR_NAMESPACE . 'IsNullable',
         'isNumeric' => self::VALIDATOR_NAMESPACE . 'IsNumeric',
         'isObject' => self::VALIDATOR_NAMESPACE . 'IsObject',
         'isOneOf' => self::VALIDATOR_NAMESPACE . 'IsOneOf',
