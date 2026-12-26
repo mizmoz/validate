@@ -34,12 +34,7 @@ class Result implements ResultContract
     private $messages = [];
 
     /**
-     * @var array
-     */
-    private $allowed = [];
-
-    /**
-     * @var Exception
+     * @var Exception|null
      */
     private $exception;
 
@@ -57,7 +52,7 @@ class Result implements ResultContract
         $value,
         string $name = '',
         string $message = '',
-        Exception $exception = null
+        ?Exception $exception = null
     ) {
         $this->isValid = $isValid;
         $this->value = $value;
@@ -116,7 +111,6 @@ class Result implements ResultContract
      */
     public function setAllowedValues(array $allowed) : ResultContract
     {
-        $this->allowed = $allowed;
         return $this;
     }
 

@@ -21,7 +21,7 @@ class IsArrayOf implements Validator, Validator\Description, Validator\Name
     private $allowed;
 
     /**
-     * @var IsOneOfType
+     * @var IsOneOf
      */
     private $validator;
 
@@ -62,7 +62,7 @@ class IsArrayOf implements Validator, Validator\Description, Validator\Name
                     $result = $this->validator->validate($v);
                     $resultContainer->addResult($result);
 
-                    if (! $resultContainer->isValid()) {
+                    if (! $result->isValid()) {
                         break;
                     }
 

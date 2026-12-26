@@ -32,10 +32,12 @@ class ValidatorFactoryTest extends TestCase
         });
 
         // Test the validator works
-        $this->assertTrue(ValidatorFactory::isIan()->validate('Ian')->isValid());
+        $validator = ValidatorFactory::__callStatic('isIan', []);
+        $this->assertInstanceOf(Validator::class, $validator);
+        $this->assertTrue($validator->validate('Ian')->isValid());
 
         // not Ian
-        $this->assertFalse(ValidatorFactory::isIan()->validate('Bob')->isValid());
+        $this->assertFalse($validator->validate('Bob')->isValid());
     }
 
     /**
@@ -46,36 +48,64 @@ class ValidatorFactoryTest extends TestCase
         ValidatorFactory::setHelperClass('isAnotherSame', IsSame::class);
 
         // Test the validator works
-        $this->assertTrue(ValidatorFactory::isAnotherSame('cheese')->validate('cheese')->isValid());
+        $validator = ValidatorFactory::__callStatic('isAnotherSame', ['cheese']);
+        $this->assertInstanceOf(Validator::class, $validator);
+        $this->assertTrue($validator->validate('cheese')->isValid());
 
         // not Ian
-        $this->assertFalse(ValidatorFactory::isAnotherSame('cats')->validate('dogs')->isValid());
+        $this->assertFalse($validator->validate('dogs')->isValid());
 
         // test extra arguments are passed correctly
-        $this->assertTrue(ValidatorFactory::isAnotherSame(0)->validate(false)->isValid());
-        $this->assertFalse(ValidatorFactory::isAnotherSame(0, true)->validate(false)->isValid());
+        $validator = ValidatorFactory::__callStatic('isAnotherSame', [0]);
+        $this->assertInstanceOf(Validator::class, $validator);
+        $this->assertTrue($validator->validate(false)->isValid());
+
+        $validator = ValidatorFactory::__callStatic('isAnotherSame', [0, true]);
+        $this->assertInstanceOf(Validator::class, $validator);
+        $this->assertFalse($validator->validate(false)->isValid());
     }
 
     /**
      * Check we're not able to add bad helpers to the list
+     *
+     * @dataProvider invalidHelperProvider
      */
-    public function testAddCustomHelperValidation()
+    public function testAddCustomHelperValidation(mixed $helper): void
     {
-        // make sure we can only passed callables
         $this->expectException(\TypeError::class);
+        call_user_func([ValidatorFactory::class, 'setHelper'], 'isIan', $helper);
+    }
 
-        // this is a list of non callable items
-        ValidatorFactory::setHelper('isIan', null);
-        ValidatorFactory::setHelper('isIan', false);
-        ValidatorFactory::setHelper('isIan', '');
+    public static function invalidHelperProvider(): array
+    {
+        return [
+            'null' => [null],
+            'false' => [false],
+            'empty string' => [''],
+            'result object' => [new Result(true, true)],
+        ];
+    }
 
-        // check we can only pass callable items that return a valid type
+    /**
+     * Check the helper callback must return a valid helper type
+     *
+     * @dataProvider invalidHelperReturnProvider
+     */
+    public function testAddCustomHelperReturnTypeValidation(callable $helper): void
+    {
         $this->expectException(InvalidHelperTypeException::class);
+        ValidatorFactory::setHelper('isInvalidHelper', $helper);
+    }
 
-        // bad types
-        ValidatorFactory::setHelper('isIan', new Result(true, true));
-        ValidatorFactory::setHelper('isIan', function () {
-        });
+    public static function invalidHelperReturnProvider(): array
+    {
+        return [
+            'no return type' => [function () {
+            }],
+            'invalid return type' => [function (): string {
+                return 'invalid';
+            }],
+        ];
     }
 
     /**
@@ -90,16 +120,16 @@ class ValidatorFactoryTest extends TestCase
             ->message('hurray');
 
         /** @var Result $result */
-        $result = ValidatorFactory::isReCaptcha()->validate('this-is-a-test');
+        $result = ValidatorFactory::isReCaptcha('test-secret')->validate('this-is-a-test');
 
-        $this->isTrue($result->isValid());
+        $this->assertTrue($result->isValid());
         $this->assertSame('ok-value', $result->getValue());
         $this->assertSame('isReCaptcha', $result->getName());
         $this->assertSame(['isReCaptcha' => 'hurray'], $result->getMessages());
 
         // Perform test again... we should get the same result
-        $result = ValidatorFactory::isReCaptcha()->validate('this-is-a-test');
-        $this->isTrue($result->isValid());
+        $result = ValidatorFactory::isReCaptcha('test-secret')->validate('this-is-a-test');
+        $this->assertTrue($result->isValid());
     }
 
     /**
@@ -116,14 +146,14 @@ class ValidatorFactoryTest extends TestCase
 
         /** @var Result $result */
         $result = ValidatorFactory::isString()->validate('this-is-a-test');
-        $this->isFalse($result->isValid());
+        $this->assertFalse($result->isValid());
         $this->assertSame('fail-value', $result->getValue());
         $this->assertSame('isString', $result->getName());
         $this->assertSame(['isString' => 'boo'], $result->getMessages());
 
         // this should return true now as we're calling the original validator
         $result = ValidatorFactory::isString()->validate('this-is-a-test');
-        $this->isTrue($result->isValid());
+        $this->assertTrue($result->isValid());
         $this->assertSame('this-is-a-test', $result->getValue());
         $this->assertSame('isString', $result->getName());
         $this->assertSame([], $result->getMessages());

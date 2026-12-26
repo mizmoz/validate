@@ -32,7 +32,7 @@ class IsArrayOfType implements Validator, Validator\Description, Validator\Name
      */
     public function __construct($allowed)
     {
-        $this->allowed = $allowed;
+        $this->allowed = (is_array($allowed) ? $allowed : [$allowed]);
 
         // create isOneOfType validator
         $this->validator = new IsOneOfType($this->allowed);
@@ -62,7 +62,7 @@ class IsArrayOfType implements Validator, Validator\Description, Validator\Name
                     $result = $this->validator->validate($v);
                     $resultContainer->addResult($result);
 
-                    if (! $resultContainer->isValid()) {
+                    if (! $result->isValid()) {
                         break;
                     }
 

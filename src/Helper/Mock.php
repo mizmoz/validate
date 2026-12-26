@@ -22,7 +22,7 @@ class Mock implements Validator, Resolver
     private $name;
 
     /**
-     * @var Validator/string
+     * @var Validator|string|callable
      */
     private $mockedValidator;
 

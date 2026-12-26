@@ -91,7 +91,6 @@ class IsEmail implements Validator, Validator\Description
      */
     private function splitEmailParts($value)
     {
-        $value = is_string($value) ? $value : '';
         // Split email address up and disallow '..'
         if (strpos($value, '..') !== false
             || ! preg_match('/^(.+)@([^@]+)$/', $value, $matches)

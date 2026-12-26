@@ -169,7 +169,7 @@ class IsFilter implements Validator, Validator\Description
                     $tagValue = substr($tag, 1);
 
                     // handle special @:isInteger or #:isInteger fields
-                    if (isset($this->tags[$type . ':isInteger']) && (new IsInteger())->validate($tagValue)) {
+                    if (isset($this->tags[$type . ':isInteger']) && (new IsInteger())->validate($tagValue)->isValid()) {
                         $name = key($this->tags[$type . ':isInteger']);
                         $decorators[$name] = (isset($decorators[$name]) ? $decorators[$name] : []);
                         $decorators[$name][] = (new IsInteger())->validate($tagValue)->getValue();

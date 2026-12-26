@@ -45,7 +45,7 @@ class ToDefaultValue implements Resolver, Description
             $defaultValue = $this->defaultValue;
 
             // check if instance of Closure first as this doesn't fire the autoloader.
-            $value = ($defaultValue instanceof \Closure && is_callable($defaultValue)
+            $value = ($defaultValue instanceof \Closure
                 ? $defaultValue($value)
                 : $defaultValue
             );

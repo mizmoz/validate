@@ -13,9 +13,21 @@ use Mizmoz\Validate\Contract\Validator;
 use Mizmoz\Validate\Exception\NonExistentHelperException;
 use Mizmoz\Validate\Exception\NonUniqueHelperNameException;
 use Mizmoz\Validate\Exception\InvalidHelperTypeException;
+use Mizmoz\Validate\Validator\Number\IsRange;
 use Mizmoz\Validate\Validator\IsRequired;
+use Mizmoz\Validate\Validator\IsReCaptcha;
+use Mizmoz\Validate\Validator\IsShape;
+use Mizmoz\Validate\Validator\IsString;
+use Mizmoz\Validate\Validator\Text\IsLength;
 use Mizmoz\Validate\Helper\Mock;
 
+/**
+ * @method static IsRange numberIsRange(?int $min = null, ?int $max = null)
+ * @method static IsLength textIsLength(int $min = 0, int $max = 0, ?string $encoding = null)
+ * @method static IsReCaptcha isReCaptcha(string $secret, string $remoteIp = '', string $url = 'https://www.google.com/recaptcha/api/siteverify')
+ * @method static IsShape isShape(array $allowed)
+ * @method static IsString isString(bool $strict = false)
+ */
 class ValidatorFactory
 {
     /**
@@ -173,8 +185,11 @@ class ValidatorFactory
 
         // check the callback will return a valid item
         $reflection = new \ReflectionFunction($method);
+        $returnType = $reflection->getReturnType();
 
-        if (! in_array($reflection->getReturnType()->getName(), self::getValidHelperTypes())) {
+        if (! $returnType instanceof \ReflectionNamedType
+            || ! in_array($returnType->getName(), self::getValidHelperTypes())
+        ) {
             throw new InvalidHelperTypeException(
                 '$method does not return a valid helper type. Please only use: ' .
                     implode(', ', self::getValidHelperTypes())

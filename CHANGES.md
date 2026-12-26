@@ -2,6 +2,8 @@ v1.1.0
 
 - Add nullable support via `Validate::isNullable($validator)` and `Chain::nullable()`
 - Add `isNullable` to validator descriptions
+- Fix PHPStan issues
+- Update packages
 
 v1.0.0
 

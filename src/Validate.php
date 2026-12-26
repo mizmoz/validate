@@ -69,8 +69,8 @@ class Validate
      * Resolve the $value and $key to a Validator
      *
      * @param $value
-     * @param null $key
-     * @return Validator|Chain
+     * @param int|string|null $key
+     * @return Validator
      */
     public static function resolveToValidator($value, $key = null)
     {
@@ -82,10 +82,6 @@ class Validate
             return $value;
         }
 
-        if ($value instanceof Chain) {
-            return $value;
-        }
-
         throw new RuntimeException('NOT IMPLEMENTED YET');
     }
 
@@ -93,7 +89,7 @@ class Validate
      * Resolve the validator to a Chain
      *
      * @param $value
-     * @param null $key
+     * @param int|string|null $key
      * @return Chain
      */
     public static function resolve($value, $key = null) : Chain
@@ -104,10 +100,6 @@ class Validate
 
         if ($value instanceof Validator) {
             return new Chain($value);
-        }
-
-        if ($value instanceof Chain) {
-            return $value;
         }
 
         throw new RuntimeException('NOT IMPLEMENTED YET');

@@ -15,12 +15,12 @@ use Mizmoz\Validate\Validator\Helper\ValueWasNotSet;
 class IsRange implements Validator, Validator\Description
 {
     /**
-     * @var integer
+     * @var integer|null
      */
     private $min;
 
     /**
-     * @var integer
+     * @var integer|null
      */
     private $max;
 
@@ -36,8 +36,8 @@ class IsRange implements Validator, Validator\Description
      * - A range between -50 and 50
      *   new IsRange(-50, 50)
      *
-     * @param int $min
-     * @param int $max
+     * @param int|null $min
+     * @param int|null $max
      */
     public function __construct($min = null, $max = null)
     {

@@ -96,6 +96,8 @@ class IsReCaptcha implements Validator
         }
 
         // decode the response and check the success status
-        return \GuzzleHttp\json_decode($response->getBody()->getContents())->success;
+        $data = \GuzzleHttp\json_decode($response->getBody()->getContents(), true);
+
+        return is_array($data) && (bool)($data['success'] ?? false);
     }
 }

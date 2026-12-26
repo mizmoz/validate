@@ -19,7 +19,6 @@ class DecimalTest extends TestCase
         $this->assertSame('0.08', (string)$decimal);
         $this->assertSame(0.08, $decimal->getFloatValue());
         $this->assertSame(8, $decimal->getCents());
-        $this->assertSame(8, $decimal->getCents());
     }
 
 
@@ -86,7 +85,6 @@ class DecimalTest extends TestCase
         $this->assertSame(23, (new Decimal(1.23))->getFractional());
         $this->assertSame(32, (new Decimal(872.32))->getFractional());
         $this->assertSame(10, (new Decimal(100.1))->getFractional());
-        $this->assertSame(10, (new Decimal(100.10))->getFractional());
         $this->assertSame(10, (new Decimal(100.101))->getFractional());
         $this->assertSame(11, (new Decimal(100.111))->getFractional());
         $this->assertSame(0, (new Decimal(100))->getFractional());

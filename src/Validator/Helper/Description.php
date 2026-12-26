@@ -138,7 +138,10 @@ class Description
         } else if ($object instanceof Resolver) {
             $replace = 'Resolver';
         } else {
-            return false;
+            throw new \InvalidArgumentException(
+                '$object must be an instance of Mizmoz\Validate\Contract\Validator or ' .
+                'Mizmoz\Validate\Contract\Resolver'
+            );
         }
 
         // fallback by just getting the class name

@@ -56,7 +56,7 @@ class ToModel implements Resolver, Description
         }
 
         // create the class
-        $class = static::createObject($this->class);
+        $class = self::createObject($this->class);
 
         if (is_array($value)) {
             // value is an array so we'll need to apply all of the items to the where

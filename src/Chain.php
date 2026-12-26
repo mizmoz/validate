@@ -14,6 +14,9 @@ use Mizmoz\Validate\Resolver\ToDefaultValue;
 use Mizmoz\Validate\Resolver\ToModel;
 use Mizmoz\Validate\Validator\Helper\Description;
 
+/**
+ * @method Chain toValue($newValue)
+ */
 class Chain implements Validator, Validator\Description
 {
     /**

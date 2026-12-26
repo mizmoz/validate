@@ -31,17 +31,7 @@ class ResultContainer implements ResultContract
     /**
      * @var array
      */
-    private array $results = [];
-
-    /**
-     * @var array
-     */
     private array $messages = [];
-
-    /**
-     * @var array
-     */
-    private array $allowed = [];
 
     /**
      * @var Exception|null
@@ -68,7 +58,6 @@ class ResultContainer implements ResultContract
      */
     public function addResult(ResultContract $result, string $name = ''): ResultContainer
     {
-        $this->results[] = $result;
         $this->isValid = ($this->isValid ? $result->isValid() : false);
 
         if ($name) {
@@ -123,7 +112,7 @@ class ResultContainer implements ResultContract
      */
     public function addException(string $name, ResultContract $result): ResultContainer
     {
-        if (! $this->exception) {
+        if (! $this->exception instanceof ValidationException) {
             $this->exception = new ValidationException();
         }
 
@@ -195,7 +184,6 @@ class ResultContainer implements ResultContract
      */
     public function setAllowedValues(array $allowed) : ResultContract
     {
-        $this->allowed = $allowed;
         return $this;
     }
 

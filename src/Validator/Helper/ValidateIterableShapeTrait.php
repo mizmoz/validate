@@ -27,8 +27,8 @@ trait ValidateIterableShapeTrait
         $values,
         ResultContainer $resultContainer
     ) : ResultContract {
-        if (! is_array($shapes) && ! $shapes instanceof \ArrayAccess) {
-            throw new InvalidHelperTypeException('$shapes must implement ArrayAccess');
+        if (! $values instanceof \ArrayAccess && ! is_array($values)) {
+            throw new InvalidHelperTypeException('$values must be an array or implement ArrayAccess');
         }
 
         foreach ($shapes as $key => $shape) {

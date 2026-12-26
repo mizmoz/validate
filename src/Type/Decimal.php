@@ -27,17 +27,18 @@ class Decimal implements \JsonSerializable
     /**
      * Decimal constructor.
      *
-     * @param string $amount
+     * @param int|float|string $amount
      * @param int $decimalPlaces
      */
     public function __construct($amount = '0', int $decimalPlaces = 2)
     {
+        $amount = (string)$amount;
         $split = explode('.', $amount);
         $this->integerPart = (int)$split[0];
         $this->decimalPlaces = $decimalPlaces;
 
-        $part = substr((isset($split[1]) ?  $split[1] : 0), 0, $decimalPlaces);
-        $this->fractionalPart = (int)str_pad($part, $this->decimalPlaces, 0);
+        $part = substr(($split[1] ?? '0'), 0, $decimalPlaces);
+        $this->fractionalPart = (int)str_pad($part, $this->decimalPlaces, '0');
     }
 
     /**
@@ -50,7 +51,7 @@ class Decimal implements \JsonSerializable
     public static function fromCents($cents, int $decimalPlaces = 2): Decimal
     {
         $value = (string)$cents;
-        $value = str_pad($value, $decimalPlaces + 1, 0, STR_PAD_LEFT);
+        $value = str_pad($value, $decimalPlaces + 1, '0', STR_PAD_LEFT);
         $value = preg_replace('/^([0-9]*)([0-9]{' . $decimalPlaces . '})$/', '\\1.\\2', $value);
         return new Decimal($value, $decimalPlaces);
     }
@@ -92,7 +93,7 @@ class Decimal implements \JsonSerializable
      */
     public function getFractionalAsString(): string
     {
-        return str_pad($this->fractionalPart, $this->decimalPlaces, 0, STR_PAD_LEFT);
+        return str_pad((string)$this->fractionalPart, $this->decimalPlaces, '0', STR_PAD_LEFT);
     }
 
     /**
@@ -138,8 +139,8 @@ class Decimal implements \JsonSerializable
     {
         $this->isItSafe($decimal);
 
-        $value = $this->getCents() + $decimal->getCents();
-        $value = str_pad($value, $this->decimalPlaces + 1, 0, STR_PAD_LEFT);
+        $value = (string)($this->getCents() + $decimal->getCents());
+        $value = str_pad($value, $this->decimalPlaces + 1, '0', STR_PAD_LEFT);
         $value = preg_replace('/^([0-9]*)([0-9]{' . $this->decimalPlaces . '})$/', '\\1.\\2', $value);
 
         return new self($value, $this->decimalPlaces);
@@ -155,8 +156,8 @@ class Decimal implements \JsonSerializable
     {
         $this->isItSafe($decimal);
 
-        $value = $this->getCents() - $decimal->getCents();
-        $value = str_pad($value, $this->decimalPlaces + 1, 0, STR_PAD_LEFT);
+        $value = (string)($this->getCents() - $decimal->getCents());
+        $value = str_pad($value, $this->decimalPlaces + 1, '0', STR_PAD_LEFT);
         $value = preg_replace('/^([0-9]*)([0-9]{' . $this->decimalPlaces . '})$/', '\\1.\\2', $value);
 
         return new self($value, $this->decimalPlaces);

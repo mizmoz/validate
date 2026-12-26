@@ -13,9 +13,9 @@ use GuzzleHttp\ClientInterface;
 trait WithGuzzleTrait
 {
     /**
-     * @var ClientInterface
+     * @var ClientInterface|null
      */
-    private $client;
+    private ?ClientInterface $client = null;
 
     /**
      * Set the client for making requests

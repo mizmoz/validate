@@ -22,7 +22,7 @@ class IsOneOfType implements Validator, Validator\Description
     /**
      * IsOneOfType constructor.
      *
-     * @param Validator[] $allowed
+     * @param Validator|Validator[] $allowed
      */
     public function __construct($allowed)
     {

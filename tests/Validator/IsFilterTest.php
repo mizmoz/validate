@@ -221,7 +221,7 @@ class IsFilterTest extends ValidatorTestCaseAbstract
         $validator = new IsFilter([
             // use multiple hash tags and use the hash tag value as the where clause value
             '#active*|#credit-hold' => $callback,
-        ], true);
+        ]);
 
         $result = $validator->validate('');
 
