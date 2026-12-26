@@ -28,7 +28,7 @@ class IsArrayOfType implements Validator, Validator\Description, Validator\Name
     /**
      * IsArrayOfType constructor.
      *
-     * @param Validator[] $allowed
+     * @param Validator|Validator[] $allowed
      */
     public function __construct($allowed)
     {

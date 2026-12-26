@@ -8,6 +8,7 @@
 namespace Mizmoz\Validate\Tests\Validator;
 
 use Mizmoz\Validate\Validate;
+use Mizmoz\Validate\Validator\Helper\Description;
 use Mizmoz\Validate\Validator\Helper\ValueWasNotSet;
 use Mizmoz\Validate\Validator\IsInteger;
 use Mizmoz\Validate\Validator\IsOneOf;
@@ -54,7 +55,11 @@ class IsOneOfTest extends ValidatorTestCaseAbstract
      */
     public function testDescription()
     {
-        $this->markTestSkipped('Need to implement test for ' . __METHOD__);
+        $this->assertEquals([
+            'isOneOf' => [
+                'allowed' => ['on', 'off'],
+            ],
+        ], Description::getDescription(new IsOneOf(['on', 'off'])));
     }
 
     /**

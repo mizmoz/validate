@@ -8,6 +8,7 @@
 namespace Mizmoz\Validate\Tests\Validator;
 
 use Mizmoz\Validate\Validate;
+use Mizmoz\Validate\Validator\Helper\Description;
 use Mizmoz\Validate\Validator\Helper\ValueWasNotSet;
 use Mizmoz\Validate\Validator\IsArrayOf;
 
@@ -30,7 +31,11 @@ class IsArrayOfTest extends ValidatorTestCaseAbstract
      */
     public function testDescription()
     {
-        $this->markTestSkipped('Need to implement test for ' . __METHOD__);
+        $this->assertEquals([
+            'isArrayOf' => [
+                'allowed' => ['a', 'b'],
+            ],
+        ], Description::getDescription(new IsArrayOf(['a', 'b'])));
     }
 
     /**

@@ -28,7 +28,7 @@ class IsArrayOf implements Validator, Validator\Description, Validator\Name
     /**
      * IsArrayOf constructor.
      *
-     * @param Validator[] $allowed
+     * @param mixed[] $allowed
      */
     public function __construct($allowed)
     {

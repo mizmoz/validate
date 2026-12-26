@@ -68,14 +68,14 @@ class IsEmail implements Validator, Validator\Description
      */
     private function checkAddress($value) : string
     {
-        if (! is_string($value)) {
-            // no even a string, bad email!
+        if (! is_string($value) || $value === '') {
+            // not even a string or an empty string, bad email!
             return 'This is not a valid email address';
         }
 
         $email = idn_to_utf8($value, 0, INTL_IDNA_VARIANT_UTS46);
 
-        if (! $this->splitEmailParts($email)) {
+        if (! $email || ! $this->splitEmailParts($email)) {
             // couldn't parse the local@hostname
             return 'This is not a valid email address';
         }

@@ -9,6 +9,7 @@ namespace Mizmoz\Validate\Tests\Validator;
 
 use Mizmoz\Validate\Contract\Validator\ToInteger;
 use Mizmoz\Validate\Validate;
+use Mizmoz\Validate\Validator\Helper\Description;
 use Mizmoz\Validate\Validator\Helper\ValueWasNotSet;
 use Mizmoz\Validate\Validator\IsInteger;
 
@@ -71,7 +72,17 @@ class IsIntegerTest extends ValidatorTestCaseAbstract
      */
     public function testDescription()
     {
-        $this->markTestSkipped('Need to implement test for ' . __METHOD__);
+        $this->assertEquals([
+            'isInteger' => [
+                'strict' => false,
+            ],
+        ], Description::getDescription(new IsInteger()));
+
+        $this->assertEquals([
+            'isInteger' => [
+                'strict' => true,
+            ],
+        ], Description::getDescription(new IsInteger(true)));
     }
 
     /**

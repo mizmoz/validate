@@ -8,6 +8,7 @@
 namespace Mizmoz\Validate\Tests\Validator;
 
 use Mizmoz\Validate\Validate;
+use Mizmoz\Validate\Validator\Helper\Description;
 use Mizmoz\Validate\Validator\Helper\ValueWasNotSet;
 use Mizmoz\Validate\Validator\IsDecimal;
 
@@ -46,7 +47,17 @@ class IsDecimalTest extends ValidatorTestCaseAbstract
      */
     public function testDescription()
     {
-        $this->markTestSkipped('Need to implement test for ' . __METHOD__);
+        $this->assertEquals([
+            'isDecimal' => [
+                'decimalPlaces' => 2,
+            ],
+        ], Description::getDescription(new IsDecimal(2)));
+
+        $this->assertEquals([
+            'isDecimal' => [
+                'decimalPlaces' => 4,
+            ],
+        ], Description::getDescription(new IsDecimal(4)));
     }
 
     /**

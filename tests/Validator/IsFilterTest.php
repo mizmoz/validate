@@ -83,17 +83,8 @@ class IsFilterTest extends ValidatorTestCaseAbstract
      */
     public function testTagWithValue()
     {
-        return $this->markTestSkipped('Need to implement test for ' . __METHOD__);
-
-        $validate = Validate::isFilter(['#test']);
-
-        // single value
-        $this->assertEquals([
-            'filter' => '',
-            'test' => [
-                '1',
-            ],
-        ], $validate->validate('#test=1')->getValue());
+        // TODO: Tag values such as #test=1 are not implemented in IsFilter yet.
+        $this->markTestSkipped('Tag values such as #test=1 are not implemented yet');
     }
 
     /**

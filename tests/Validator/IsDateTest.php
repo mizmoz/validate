@@ -9,6 +9,7 @@ namespace Mizmoz\Validate\Tests\Validator;
 
 use Mizmoz\Validate\Validate;
 use Mizmoz\Validate\Validator\Helper\Date;
+use Mizmoz\Validate\Validator\Helper\Description;
 use Mizmoz\Validate\Validator\Helper\ValueWasNotSet;
 use Mizmoz\Validate\Validator\IsDate;
 
@@ -69,7 +70,17 @@ class IsDateTest extends ValidatorTestCaseAbstract
      */
     public function testDescription()
     {
-        $this->markTestSkipped('Need to implement test for ' . __METHOD__);
+        $this->assertEquals([
+            'isDate' => [
+                'format' => 'Y-m-d',
+            ],
+        ], Description::getDescription(new IsDate()));
+
+        $this->assertEquals([
+            'isDate' => [
+                'format' => 'd/m/Y',
+            ],
+        ], Description::getDescription(new IsDate(['format' => 'd/m/Y'])));
     }
 
     /**

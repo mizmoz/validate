@@ -16,7 +16,7 @@ use Mizmoz\Validate\Validator\IsNullable;
 class Description
 {
     /**
-     * @param Validator\Description[]|Validator[] $shapes
+     * @param Validator\Description|Validator|Validator\Description[]|Validator[] $shapes
      * @param bool $useDescription
      * @return array
      */

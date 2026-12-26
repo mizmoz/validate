@@ -8,6 +8,7 @@
 namespace Mizmoz\Validate\Tests\Validator;
 
 use Mizmoz\Validate\Validate;
+use Mizmoz\Validate\Validator\Helper\Description;
 use Mizmoz\Validate\Validator\Helper\ValueWasNotSet;
 use Mizmoz\Validate\Validator\IsSame;
 
@@ -34,7 +35,19 @@ class IsSameTest extends ValidatorTestCaseAbstract
      */
     public function testDescription()
     {
-        $this->markTestSkipped('Need to implement test for ' . __METHOD__);
+        $this->assertEquals([
+            'isSame' => [
+                'match' => 'cheese',
+                'strict' => false,
+            ],
+        ], Description::getDescription(new IsSame('cheese')));
+
+        $this->assertEquals([
+            'isSame' => [
+                'match' => 123,
+                'strict' => true,
+            ],
+        ], Description::getDescription(new IsSame(123, true)));
     }
 
     /**

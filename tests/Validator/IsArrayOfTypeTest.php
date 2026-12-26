@@ -9,6 +9,7 @@ namespace Mizmoz\Validate\Tests\Validator;
 
 use Mizmoz\Validate\Resolver\ToValue;
 use Mizmoz\Validate\Validate;
+use Mizmoz\Validate\Validator\Helper\Description;
 use Mizmoz\Validate\Validator\Helper\ValueWasNotSet;
 use Mizmoz\Validate\Validator\IsArrayOfType;
 use Mizmoz\Validate\Validator\IsNumeric;
@@ -109,7 +110,15 @@ class IsArrayOfTypeTest extends ValidatorTestCaseAbstract
      */
     public function testDescription()
     {
-        $this->markTestSkipped('Need to implement test for ' . __METHOD__);
+        $this->assertEquals([
+            'isArrayOfType' => [
+                [
+                    'isString' => [
+                        'strict' => false,
+                    ],
+                ],
+            ],
+        ], Description::getDescription(new IsArrayOfType(Validate::isString())));
     }
 
     /**

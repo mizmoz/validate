@@ -9,6 +9,7 @@ namespace Mizmoz\Validate\Tests\Validator\Text;
 
 use Mizmoz\Validate\Tests\Validator\ValidatorTestCaseAbstract;
 use Mizmoz\Validate\Validate;
+use Mizmoz\Validate\Validator\Helper\Description;
 use Mizmoz\Validate\Validator\Helper\ValueWasNotSet;
 use Mizmoz\Validate\Validator\Number\IsRange;
 
@@ -86,7 +87,12 @@ class IsRangeTest extends ValidatorTestCaseAbstract
      */
     public function testDescription()
     {
-        $this->markTestSkipped('Need to implement test for ' . __METHOD__);
+        $this->assertEquals([
+            'number\IsRange' => [
+                'min' => 0,
+                'max' => 100,
+            ],
+        ], Description::getDescription(new IsRange(0, 100)));
     }
 
     /**
@@ -94,7 +100,10 @@ class IsRangeTest extends ValidatorTestCaseAbstract
      */
     public function testIsRequired()
     {
-        // doesn't make sense for this validator
+        $validate = Validate::isNumeric()->numberIsRange(0, 100)->isRequired();
+
+        $this->assertTrue($validate->validate(50)->isValid());
+        $this->assertFalse($validate->validate(new ValueWasNotSet())->isValid());
     }
 
     /**

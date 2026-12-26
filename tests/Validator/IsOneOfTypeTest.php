@@ -9,6 +9,7 @@ namespace Mizmoz\Validate\Tests\Validator;
 
 use Mizmoz\Validate\Validate;
 use Mizmoz\Validate\Validator\Helper\Description;
+use Mizmoz\Validate\Validator\Helper\ValueWasNotSet;
 use Mizmoz\Validate\Validator\IsOneOfType;
 
 class IsOneOfTypeTest extends ValidatorTestCaseAbstract
@@ -66,7 +67,19 @@ class IsOneOfTypeTest extends ValidatorTestCaseAbstract
      */
     public function testIsRequired()
     {
-        // TODO: Implement testIsRequired() method.
+        $validate = Validate::isOneOfType([
+            Validate::isInteger(),
+            Validate::isString(),
+        ]);
+
+        $this->assertTrue($validate->validate(123)->isValid());
+        $this->assertTrue($validate->validate('cheese')->isValid());
+        $this->assertTrue($validate->validate(new ValueWasNotSet())->isValid());
+
+        // now set to required
+        $validate->isRequired();
+        $this->assertFalse($validate->validate(new ValueWasNotSet())->isValid());
+        $this->assertFalse($validate->validate('')->isValid());
     }
 
     /**
@@ -74,6 +87,20 @@ class IsOneOfTypeTest extends ValidatorTestCaseAbstract
      */
     public function testJsonSerialize()
     {
-        // TODO: Implement testJsonSerialize() method.
+        $this->assertEquals(
+            '[{"isInteger":{"strict":false}},{"isOneOf":{"allowed":["on","off"]}}]',
+            json_encode(new IsOneOfType([
+                Validate::isInteger(),
+                Validate::isOneOf(['on', 'off']),
+            ]))
+        );
+
+        $this->assertEquals(
+            '{"isOneOfType":[{"isInteger":{"strict":false}},{"isOneOf":{"allowed":["on","off"]}}]}',
+            json_encode(Validate::isOneOfType([
+                Validate::isInteger(),
+                Validate::isOneOf(['on', 'off']),
+            ]))
+        );
     }
 }

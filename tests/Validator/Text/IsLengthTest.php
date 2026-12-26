@@ -10,6 +10,7 @@ namespace Mizmoz\Validate\Tests\Validator\Text;
 use Mizmoz\Validate\Exception\ValidationException;
 use Mizmoz\Validate\Tests\Validator\ValidatorTestCaseAbstract;
 use Mizmoz\Validate\Validate;
+use Mizmoz\Validate\Validator\Helper\Description;
 use Mizmoz\Validate\Validator\Helper\ValueWasNotSet;
 use Mizmoz\Validate\Validator\Text\IsLength;
 
@@ -65,7 +66,12 @@ class IsLengthTest extends ValidatorTestCaseAbstract
      */
     public function testDescription()
     {
-        $this->markTestSkipped('Need to implement test for ' . __METHOD__);
+        $this->assertEquals([
+            'text\IsLength' => [
+                'min' => 0,
+                'max' => 100,
+            ],
+        ], Description::getDescription(new IsLength(0, 100)));
     }
 
     /**
@@ -73,7 +79,10 @@ class IsLengthTest extends ValidatorTestCaseAbstract
      */
     public function testIsRequired()
     {
-        // doesn't make sense for this validator
+        $validate = Validate::isString()->textIsLength(0, 100)->isRequired();
+
+        $this->assertTrue($validate->validate('Hi')->isValid());
+        $this->assertFalse($validate->validate(new ValueWasNotSet())->isValid());
     }
 
     /**
