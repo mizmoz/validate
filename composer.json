@@ -35,6 +35,11 @@
         }
     },
     "bin": ["bin/mizmoz"],
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        }
+    },
     "scripts": {
         "post-install-cmd": [
             "php bin/mizmoz update"
